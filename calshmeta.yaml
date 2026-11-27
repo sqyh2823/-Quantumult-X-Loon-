@@ -109,6 +109,21 @@ proxies:
     udp: true
     down: '100 Mbps'
 
+  - name: 'uzum台湾vless'
+    type: vless
+    server: 216.236.60.56
+    port: 20200
+    uuid: 8c9ca8d3-7654-4d10-ae6c-8729451101e0
+    network: tcp
+    tls: true
+    flow: xtls-rprx-vision
+    servername: images-na.ssl-images-amazon.com
+    client-fingerprint: chrome
+    udp: true
+    reality-opts:
+      public-key: P6wc0zClFHgt_85dKatT7mV_H0OAl2P-1XKaN8egXE0
+      short-id: d306fbb8b833dfec
+
 # 默认选择“自动测速”；如需固定地区/节点可手动指定。
 # 流媒体策略组默认台湾出口，避免频繁自动换区。
 proxy-groups:
@@ -119,6 +134,7 @@ proxy-groups:
       - '香港hy2'
       - '美国vless'
       - '美国hy2'
+      - 'uzum台湾vless'
     url: https://www.gstatic.com/generate_204
     interval: 300
     tolerance: 80
@@ -132,6 +148,7 @@ proxy-groups:
       - '香港hy2'
       - '美国vless'
       - '美国hy2'
+      - 'uzum台湾vless'
 
   - name: '🎥 奈飞分流'
     type: select
@@ -148,6 +165,7 @@ proxy-groups:
       - '美国vless'
       - '美国hy2'
       - '香港hy2'
+      - 'uzum台湾vless'
 
   - name: '🔴 YouTube分流'
     type: select
@@ -156,6 +174,7 @@ proxy-groups:
       - '香港hy2'
       - '美国vless'
       - '美国hy2'
+      - 'uzum台湾vless'
 
 rules:
   # 私有网络设备直连，避免局域网设备、投屏等经代理。
