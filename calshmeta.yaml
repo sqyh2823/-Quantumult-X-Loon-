@@ -157,6 +157,7 @@ proxy-groups:
       - '美国vless'
       - '美国hy2'
       - '香港hy2'
+      - 'uzum台湾vless'
 
   - name: '🏰 迪士尼分流'
     type: select
