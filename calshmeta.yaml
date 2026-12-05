@@ -100,12 +100,10 @@ proxies:
   - name: '香港hy2'
     type: hysteria2
     server: 156.224.29.163
-    port: 30000
-    ports: '30000-30100'
-    hop-interval: 30
-    password: SuUo-aiqh3A09LJLl-rOMXsFozIxJ2HP-RtE9NhvOoA
-    sni: codex-hy2.local
-    fingerprint: 10e9ccf100fc9788faf93eadb0f3bef75e4290cdb471fbbf6588c23e2c4a109e
+    port: 443
+    password: uX6HVQD1JBrcIV9GqfCHPeV9FRxf9FWS
+    sni: self-hosted-proxy.invalid
+    fingerprint: 71fcdd2af047ddfa8d01e163509921b08813a155159361d5ff3f560df0c51845
     udp: true
     down: '100 Mbps'
 
