@@ -95,17 +95,27 @@ proxies:
     sni: hy2.local
     fingerprint: 293dfeaa81abf11cbaf721e777b85529d127432317a467c944969993c77327fa
     udp: true
-    down: '100 Mbps'
+    obfs: salamander
+    obfs-password: 575665bd5a96940465d55bcaecbd041e
+    down: '200 Mbps'
+    initial-stream-receive-window: 16777216
+    max-stream-receive-window: 16777216
+    initial-connection-receive-window: 41943040
+    max-connection-receive-window: 41943040
 
   - name: '香港hy2'
     type: hysteria2
     server: 156.224.29.163
     port: 443
+    ports: '30000-30200'
+    hop-interval: 30
     password: uX6HVQD1JBrcIV9GqfCHPeV9FRxf9FWS
     sni: self-hosted-proxy.invalid
     fingerprint: 71fcdd2af047ddfa8d01e163509921b08813a155159361d5ff3f560df0c51845
     udp: true
-    down: '100 Mbps'
+    obfs: salamander
+    obfs-password: 5969b1d7cdfe1a42d7ecc2879aed2a01
+    down: '200 Mbps'
 
   - name: 'uzum台湾vless'
     type: vless
