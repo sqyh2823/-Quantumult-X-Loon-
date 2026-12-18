@@ -54,8 +54,8 @@ dns:
 proxies:
   - name: "台湾vless"
     type: vless
-    server: 216.236.60.56
-    port: 52300
+    server: 8.218.85.129
+    port: 25300
     uuid: "8c9ca8d3-7654-4d10-ae6c-8729451101e0"
     network: tcp
     tls: true
