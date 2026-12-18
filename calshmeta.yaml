@@ -1,4 +1,4 @@
-# Mihomo / Clash Meta - Android TV 台湾主备优化版
+# Mihomo / Clash Meta - Android TV 台湾主备优化版（含 MICU 直连/海外分流）
 # 文件含节点凭据，请勿公开分享。
 
 mixed-port: 7890
@@ -30,19 +30,23 @@ dns:
   nameserver:
     - https://1.1.1.1/dns-query
     - https://8.8.8.8/dns-query
-  # 国内站点和私有域名使用国内 DNS。
+  # 国内站点、私有域名及 MICU 直连服使用国内 DNS，确保拿到国内最优直连 IP。
   nameserver-policy:
+    'tv.micu.hk':
+      - https://doh.pub/dns-query
+      - https://dns.alidns.com/dns-query
     'geosite:cn,private':
       - https://doh.pub/dns-query
       - https://dns.alidns.com/dns-query
     '+.cn':
       - https://doh.pub/dns-query
       - https://dns.alidns.com/dns-query
-  # 本地服务及大陆域名不分配 Fake-IP。
+  # 本地服务、大陆域名及 MICU 直连服不分配 Fake-IP。
   fake-ip-filter-mode: blacklist
   fake-ip-filter:
     - geosite:private
     - geosite:cn
+    - 'tv.micu.hk'
     - '+.lan'
     - '+.local'
     - '+.home.arpa'
@@ -186,6 +190,18 @@ proxy-groups:
       - '台湾Hy2-TCP'
       - '日本hy2'
 
+  # MICU 海外服专用（media / media1 / media2 / media3）。
+  # 建议实测出最流畅的“单节点 + 单入口”后直接固定该节点长期使用。
+  - name: '🎬 MICU海外服'
+    type: select
+    proxies:
+      - '台湾vless'
+      - '日本hy2'
+      - '台湾Hy2-TCP'
+      - '美国vless'
+      - '🇹🇼 台湾自动主备'
+      - 'DIRECT'
+
 rules:
   # 私有网络设备直连，避免局域网设备、投屏等经代理。
   - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
@@ -234,8 +250,13 @@ rules:
   - DOMAIN-SUFFIX,youtubei.googleapis.com,🔴 YouTube分流
   - GEOSITE,youtube,🔴 YouTube分流
 
-  # 单独站点不归入 YouTube 区域出口。
-  - DOMAIN-SUFFIX,micu.hk,🚀 自动选择
+  # MICU Cloud Media 精准分流
+  # 直连服强制 DIRECT（挂梯会被禁止）；4 个海外入口走独立策略组。
+  - DOMAIN,tv.micu.hk,DIRECT
+  - DOMAIN,media.micu.hk,🎬 MICU海外服
+  - DOMAIN,media1.micu.hk,🎬 MICU海外服
+  - DOMAIN,media2.micu.hk,🎬 MICU海外服
+  - DOMAIN,media3.micu.hk,🎬 MICU海外服
 
   # AI 服务。
   - DOMAIN-SUFFIX,openai.com,🚀 自动选择
